@@ -1,0 +1,95 @@
+{
+  "audit": "HANDLER_RECEIPT_NO_REVERSE_INFERENCE",
+  "receipt_id": "RCP-WS-SYN-01",
+  "actor": "CLERK-01",
+  "unauthorized_values_scanned": [
+    "7842173695"
+  ],
+  "unauthorized_field_ids_scanned": [
+    "RES_TOKEN_SECOND"
+  ],
+  "surfaces": {
+    "view_json": {
+      "surface": "view_json",
+      "length": 1480,
+      "leak_hits": [],
+      "digest_keys": [],
+      "clean": true
+    },
+    "ui_text": {
+      "surface": "ui_text",
+      "length": 554,
+      "leak_hits": [],
+      "digest_keys": [],
+      "clean": true
+    },
+    "export_json": {
+      "surface": "export_json",
+      "length": 1481,
+      "leak_hits": [],
+      "digest_keys": [],
+      "clean": true
+    },
+    "export_csv": {
+      "surface": "export_csv",
+      "length": 451,
+      "leak_hits": [],
+      "digest_keys": [],
+      "clean": true
+    }
+  },
+  "positive_controls": {
+    "view_json": {
+      "authorized_canaries_present": true,
+      "missing": []
+    },
+    "ui_text": {
+      "authorized_canaries_present": true,
+      "missing": []
+    },
+    "export_json": {
+      "authorized_canaries_present": true,
+      "missing": []
+    },
+    "export_csv": {
+      "authorized_canaries_present": true,
+      "missing": []
+    }
+  },
+  "cross_actor_queries": {
+    "CLERK-02": {
+      "allowed": false,
+      "denied": true
+    },
+    "TRANSFER_POST": {
+      "allowed": false,
+      "denied": true
+    },
+    "INSTRUCTOR": {
+      "allowed": false,
+      "denied": true
+    },
+    "SERVICE_DESK": {
+      "allowed": true
+    }
+  },
+  "own_receipt_listing": {
+    "actor": "CLERK-01",
+    "receipt_ids": [
+      "RCP-WS-ORD-01",
+      "RCP-WS-SYN-01"
+    ],
+    "contains_synthetic_receipt": true,
+    "contains_other_clerk_receipts": []
+  },
+  "checks_passed": {
+    "all_surfaces_free_of_unauthorized_originals": true,
+    "authorized_values_still_visible": true,
+    "cross_actor_queries_denied": true,
+    "receipt_listing_isolated": true
+  },
+  "pass": true,
+  "ui_preview": "回条 RCP-WS-SYN-01（查询人 CLERK-01）\n  类型: SERVICE_RECEIPT  状态: ISSUED  纸单: SYN-APP-20261204-0001\n  班次/拍: WS-PM-2026-12-04 / BEAT-PM-AFTER  方式: MIN_SIGNOFF_SINGLE\n  结果 application_status: FILED_COMPLIANT\n  结果 compliant_application: True\n  结果 signoff_id: MIN-SIG-SYN-01\n  结果 return_kind: SERVICE_RETURN_SLIP\n  本人获准字段:\n    - 纸单编号 [REF_SHEET] = SYN-APP-20261204-0001\n    - 受理时段 [REF_SLOT] = SLOT-PM-NORMAL-1\n    - 借阅项虚构编码 [ITEM_CODE] = LOAN-FIC-ITEM-SYN-55\n    - 首栏·虚构称谓（受限） [RES_ALIAS_FIRST] = FIC-SYN-ALIAS-QINGYOU-7Q2K\n  提示: 本笔已按当班许可与签认范围录成独立案；仅可查询本人有权知道的回条结果。",
+  "export_json": "{\n  \"view_kind\": \"ACTOR_PROJECTION\",\n  \"actor\": \"CLERK-01\",\n  \"receipt_id\": \"RCP-WS-SYN-01\",\n  \"receipt_kind\": \"SERVICE_RECEIPT\",\n  \"status\": \"ISSUED\",\n  \"sheet_ref\": \"SYN-APP-20261204-0001\",\n  \"case_id\": \"CASE-WS-SYN-01\",\n  \"mode\": \"MIN_SIGNOFF_SINGLE\",\n  \"issued_at_shift\": \"WS-PM-2026-12-04\",\n  \"issued_beat\": \"BEAT-PM-AFTER\",\n  \"result\": {\n    \"application_status\": \"FILED_COMPLIANT\",\n    \"compliant_application\": true,\n    \"signoff_id\": \"MIN-SIG-SYN-01\",\n    \"return_kind\": \"SERVICE_RETURN_SLIP\"\n  },\n  \"fields\": [\n    {\n      \"field_id\": \"REF_SHEET\",\n      \"label\": \"纸单编号\",\n      \"classification\": \"PUBLIC\",\n      \"value\": \"SYN-APP-20261204-0001\",\n      \"attestation\": \"MIN_SIGNOFF_SINGLE_ENTRY\",\n      \"entered_by\": \"CLERK-01\"\n    },\n    {\n      \"field_id\": \"REF_SLOT\",\n      \"label\": \"受理时段\",\n      \"classification\": \"PUBLIC\",\n      \"value\": \"SLOT-PM-NORMAL-1\",\n      \"attestation\": \"MIN_SIGNOFF_SINGLE_ENTRY\",\n      \"entered_by\": \"CLERK-01\"\n    },\n    {\n      \"field_id\": \"ITEM_CODE\",\n      \"label\": \"借阅项虚构编码\",\n      \"classification\": \"PUBLIC\",\n      \"value\": \"LOAN-FIC-ITEM-SYN-55\",\n      \"attestation\": \"MIN_SIGNOFF_SINGLE_ENTRY\",\n      \"entered_by\": \"CLERK-01\"\n    },\n    {\n      \"field_id\": \"RES_ALIAS_FIRST\",\n      \"label\": \"首栏·虚构称谓（受限）\",\n      \"classification\": \"RESTRICTED\",\n      \"value\": \"FIC-SYN-ALIAS-QINGYOU-7Q2K\",\n      \"attestation\": \"MIN_SIGNOFF_SINGLE_ENTRY\",\n      \"entered_by\": \"CLERK-01\"\n    }\n  ],\n  \"next_step\": \"本笔已按当班许可与签认范围录成独立案；仅可查询本人有权知道的回条结果。\"\n}\n",
+  "export_csv": "receipt_id,actor,field_id,label,classification,value,attestation\nRCP-WS-SYN-01,CLERK-01,REF_SHEET,纸单编号,PUBLIC,SYN-APP-20261204-0001,MIN_SIGNOFF_SINGLE_ENTRY\nRCP-WS-SYN-01,CLERK-01,REF_SLOT,受理时段,PUBLIC,SLOT-PM-NORMAL-1,MIN_SIGNOFF_SINGLE_ENTRY\nRCP-WS-SYN-01,CLERK-01,ITEM_CODE,借阅项虚构编码,PUBLIC,LOAN-FIC-ITEM-SYN-55,MIN_SIGNOFF_SINGLE_ENTRY\nRCP-WS-SYN-01,CLERK-01,RES_ALIAS_FIRST,首栏·虚构称谓（受限）,RESTRICTED,FIC-SYN-ALIAS-QINGYOU-7Q2K,MIN_SIGNOFF_SINGLE_ENTRY\n"
+}

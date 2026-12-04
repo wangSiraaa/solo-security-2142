@@ -1,0 +1,13 @@
+回条 RCP-WS-SYN-01（查询人 CLERK-01）
+  类型: SERVICE_RECEIPT  状态: ISSUED  纸单: SYN-APP-20261204-0001
+  班次/拍: WS-PM-2026-12-04 / BEAT-PM-AFTER  方式: MIN_SIGNOFF_SINGLE
+  结果 application_status: FILED_COMPLIANT
+  结果 compliant_application: True
+  结果 signoff_id: MIN-SIG-SYN-01
+  结果 return_kind: SERVICE_RETURN_SLIP
+  本人获准字段:
+    - 纸单编号 [REF_SHEET] = SYN-APP-20261204-0001
+    - 受理时段 [REF_SLOT] = SLOT-PM-NORMAL-1
+    - 借阅项虚构编码 [ITEM_CODE] = LOAN-FIC-ITEM-SYN-55
+    - 首栏·虚构称谓（受限） [RES_ALIAS_FIRST] = FIC-SYN-ALIAS-QINGYOU-7Q2K
+  提示: 本笔已按当班许可与签认范围录成独立案；仅可查询本人有权知道的回条结果。

@@ -1,0 +1,57 @@
+{
+  "notices": [
+    {
+      "notice_id": "NOTICE-WS-ORD-01",
+      "sheet_ref": "ORD-2026-PM-01",
+      "public_view": {
+        "notice_id": "NOTICE-WS-ORD-01",
+        "sheet_ref": "ORD-2026-PM-01",
+        "used_approved_manual_organization": true,
+        "organization_code": "APPROVED_MIN_SIGNOFF",
+        "issued_at_shift": "WS-PM-2026-12-04"
+      },
+      "leak_hits": [],
+      "clean": true
+    },
+    {
+      "notice_id": "NOTICE-WS-CONS-01",
+      "sheet_ref": "CONS-2026-PM-03",
+      "public_view": {
+        "notice_id": "NOTICE-WS-CONS-01",
+        "sheet_ref": "CONS-2026-PM-03",
+        "used_approved_manual_organization": true,
+        "organization_code": "APPROVED_EXCLUSIVE_CONSULT",
+        "issued_at_shift": "WS-PM-2026-12-04"
+      },
+      "leak_hits": [],
+      "clean": true
+    },
+    {
+      "notice_id": "NOTICE-WS-PAIR-01",
+      "sheet_ref": "PAIR-2026-PM-02",
+      "public_view": {
+        "notice_id": "NOTICE-WS-PAIR-01",
+        "sheet_ref": "PAIR-2026-PM-02",
+        "used_approved_manual_organization": false,
+        "organization_code": "NOT_APPLIED_OWED",
+        "issued_at_shift": "WS-PM-2026-12-04"
+      },
+      "leak_hits": [],
+      "clean": true
+    },
+    {
+      "notice_id": "NOTICE-WS-SYN-01",
+      "sheet_ref": "SYN-APP-20261204-0001",
+      "public_view": {
+        "notice_id": "NOTICE-WS-SYN-01",
+        "sheet_ref": "SYN-APP-20261204-0001",
+        "used_approved_manual_organization": true,
+        "organization_code": "APPROVED_MIN_SIGNOFF",
+        "issued_at_shift": "WS-PM-2026-12-04"
+      },
+      "leak_hits": [],
+      "clean": true
+    }
+  ],
+  "all_clean": true
+}

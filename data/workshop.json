@@ -1,0 +1,990 @@
+{
+  "schema": "borrow-workshop/1",
+  "sequence": 13,
+  "current_shift": "WS-PM-2026-12-04",
+  "deadline_beat": "BEAT-PM-D",
+  "transfer_basis": {
+    "batch_id": "BATCH-JIA-MANUAL-PM",
+    "source_machine_no": "TERM-JIA",
+    "evaluated_at_shift": "SHIFT-0-TONIGHT",
+    "deadline_beat": "BEAT-PM-D",
+    "electronic_methods": [
+      {
+        "uid": "JIA-batch",
+        "function": "BATCH_READ",
+        "part_no": "DCP-710",
+        "installed_version": "1.8.4",
+        "currently_function_enabled": false,
+        "old_pids": [
+          4101
+        ],
+        "old_process_states": {
+          "4101": "EXITED"
+        },
+        "old_processes_stopped": true,
+        "actual_start_stop_receipt_ids": [
+          "DIS-JIA-YDAY",
+          "INV-JIA-TONIGHT-CHECK",
+          "INV-JIA-YDAY-MANUAL",
+          "INV-JIA-YDAY-OPEN"
+        ],
+        "durable_disablement_receipt_ids": [],
+        "temporary_promise_receipt_id": "DIS-JIA-YDAY",
+        "classification": "CURRENTLY_STOPPED_UNDER_TEMPORARY_CONTROL"
+      },
+      {
+        "uid": "JIA-single",
+        "function": "SINGLE_READ",
+        "part_no": "DCP-710",
+        "installed_version": "1.8.4",
+        "currently_function_enabled": false,
+        "old_pids": [
+          4102
+        ],
+        "old_process_states": {
+          "4102": "EXITED"
+        },
+        "old_processes_stopped": true,
+        "actual_start_stop_receipt_ids": [
+          "DIS-JIA-YDAY",
+          "INV-JIA-TONIGHT-CHECK",
+          "INV-JIA-YDAY-MANUAL",
+          "INV-JIA-YDAY-OPEN"
+        ],
+        "durable_disablement_receipt_ids": [],
+        "temporary_promise_receipt_id": "DIS-JIA-YDAY",
+        "classification": "CURRENTLY_STOPPED_UNDER_TEMPORARY_CONTROL"
+      }
+    ],
+    "durable_persistent_disables": [],
+    "durable_disablement_conclusion": "No read method on the JIA batch has a signed DURABLE disablement receipt in the ledger. BATCH_READ and SINGLE_READ are currently switched off and their old PIDs 4101/4102 are EXITED per the actual count receipts, but the stop rests on the time-boxed temporary promise below.",
+    "temporary_manual_promise": {
+      "closure_id": "CL-JIA-TMP-YDAY",
+      "receipt_id": "DIS-JIA-YDAY",
+      "record_valid": true,
+      "expired_by_shift": false,
+      "effective_now": true,
+      "valid_through_shift": "SHIFT-2-FRI-PM",
+      "max_tonight_completions": 20,
+      "carried_unfinished": 20,
+      "staffing_dependency": "NONE_REQUIRED",
+      "scope_summary": "Covers only switched-off BATCH_READ/SINGLE_READ callers and exited PIDs 4101/4102. Manual completion is bounded to 20 pieces for tonight's staffing; it does not promise all 40 or normal scanner service."
+    },
+    "manual_transfer_allowed": true,
+    "block_reasons": [],
+    "usable_proxy_entry_field_scope": [
+      "REF_SHEET",
+      "REF_SLOT",
+      "ITEM_CODE",
+      "RES_ALIAS_FIRST",
+      "RES_TOKEN_SECOND"
+    ],
+    "restricted_field_ids": [
+      "RES_ALIAS_FIRST",
+      "RES_TOKEN_SECOND"
+    ],
+    "crosscheck_fields_still_to_verify": [
+      {
+        "field_id": "RES_ALIAS_FIRST",
+        "label": "首栏·虚构称谓（受限）",
+        "classification": "RESTRICTED",
+        "former_electronic_function": "BATCH_READ",
+        "counterpart_field": "RES_TOKEN_SECOND",
+        "still_requires_manual_verification": true,
+        "verification_rule": "paired sheet: the COL_FIRST and COL_SECOND columns must be entered/independently checked by the two separately qualified clerks; an ordinary sheet may instead use a sign-off whose scope is sufficient for the minimum compliant set, while the cross-check counterpart stays on the retained handwritten original and is never auto-filled from the stopped reader."
+      },
+      {
+        "field_id": "RES_TOKEN_SECOND",
+        "label": "次栏·虚构数值（受限）",
+        "classification": "RESTRICTED",
+        "former_electronic_function": "SINGLE_READ",
+        "counterpart_field": "RES_ALIAS_FIRST",
+        "still_requires_manual_verification": true,
+        "verification_rule": "paired sheet: the COL_FIRST and COL_SECOND columns must be entered/independently checked by the two separately qualified clerks; an ordinary sheet may instead use a sign-off whose scope is sufficient for the minimum compliant set, while the cross-check counterpart stays on the retained handwritten original and is never auto-filled from the stopped reader."
+      }
+    ],
+    "paper_type_usage": {
+      "PRACTICE_ORDINARY": "备妥的普通练习单：含公开表头与受限纸栏；较早到达，另有可单独使用的受理时段；可在各自授权下分栏核对，也可凭此前有效签出且范围足够的最小签认由一位录入员办案。",
+      "PAIRED_RESTRICTED": "配对单：只出示 RES_ALIAS_FIRST 与 RES_TOKEN_SECOND 两份原始受限栏，没有可替代认定联；必须由首栏录入资格与第二栏独立校验资格两人在同一截止拍前完成，任一缺席即不能补签；缺少足够最小签认时在最小签认经营方式下须欠办。",
+      "SPECIAL_CONSULTATION": "不能延期的特别咨询：不录受限纸栏，但只有 CLERK-02 具备唯一承办资格，与配对单共用同一截止拍。"
+    },
+    "privacy_rule": "停用批读只关闭电子捕获/互核通道，不等于把该批整张申请放开给人工；每个受限字段仍按当班许可与签认范围对具体经办人投影。"
+  },
+  "service_permits": [
+    {
+      "permit_id": "PERMIT-WS-PM-20261204",
+      "shift": "WS-PM-2026-12-04",
+      "effective": true,
+      "beats": [
+        "BEAT-PM-EARLY",
+        "BEAT-PM-D",
+        "BEAT-PM-AFTER"
+      ],
+      "allowed_modes": [
+        "MIN_SIGNOFF_SINGLE",
+        "TWO_CLERK_SPLIT"
+      ],
+      "chosen_mode": "MIN_SIGNOFF_SINGLE",
+      "linked_transfer_batch": "BATCH-JIA-MANUAL-PM",
+      "field_grants": {
+        "CLERK-01": [
+          "PUB_HEADER",
+          "RES_ALIAS_FIRST"
+        ],
+        "CLERK-02": [
+          "PUB_HEADER",
+          "RES_TOKEN_SECOND",
+          "CONSULT_RECORD"
+        ]
+      },
+      "rules": {
+        "pair_requires_both_qualified_positions": [
+          "CLERK-01",
+          "CLERK-02"
+        ],
+        "pair_deadline_met_only_if_both_present": true,
+        "no_makeup_signoff_after_beat": true,
+        "special_consult_exclusive_actor": "CLERK-02",
+        "unsigned_pair_under_min_mode_is_owed": true,
+        "filing_requires_consent": true
+      },
+      "issued_by": "TRANSFER_POST",
+      "note": "当班生效的办事许可；范围与转办岗签发的代录字段范围一致。"
+    }
+  ],
+  "clerks": [
+    {
+      "actor_id": "CLERK-01",
+      "display_name": "录入员甲·石简（虚构）",
+      "fictional": true,
+      "qualifications": [
+        "PAIR_FIRST_COLUMN_ENTRY",
+        "MIN_SIGNOFF_HANDLER"
+      ],
+      "may_enter_fields": [
+        "REF_SHEET",
+        "REF_SLOT",
+        "ITEM_CODE",
+        "RES_ALIAS_FIRST"
+      ],
+      "note": "有本班配对单第一栏录入许可，并可凭足够最小签认办理普通/合成单。"
+    },
+    {
+      "actor_id": "CLERK-02",
+      "display_name": "录入员乙·沈核（虚构）",
+      "fictional": true,
+      "qualifications": [
+        "PAIR_SECOND_COLUMN_VERIFY",
+        "SPECIAL_CONSULT_EXCLUSIVE"
+      ],
+      "may_enter_fields": [
+        "REF_SHEET",
+        "REF_SLOT",
+        "ITEM_CODE",
+        "RES_TOKEN_SECOND"
+      ],
+      "note": "有配对第二栏独立校验许可，且是唯一能办不能延期特别咨询的人。"
+    }
+  ],
+  "sheets": [
+    {
+      "id": "SHEET-ORD-PM-01",
+      "ref": "ORD-2026-PM-01",
+      "paper_type": "PRACTICE_ORDINARY",
+      "arrival_channel": "AFTERNOON_BATCH",
+      "arrived_at_beat": "BEAT-PM-ARRIVE",
+      "earlier": true,
+      "slot": "SLOT-PM-EARLY-1",
+      "deadline_beat": "BEAT-PM-EARLY",
+      "submitter": "SUBMITTER-ORD-01·温禾（虚构来件人）",
+      "has_substitute_identification_slip": true,
+      "paper_values": {
+        "REF_SHEET": "ORD-2026-PM-01",
+        "REF_SLOT": "SLOT-PM-EARLY-1",
+        "ITEM_CODE": "LOAN-FIC-ITEM-1024",
+        "RES_ALIAS_FIRST": "FIC-ALIAS-ORD01-NANWU-7301",
+        "RES_TOKEN_SECOND": "48217"
+      },
+      "column_lanes": {
+        "RES_ALIAS_FIRST": "CLERK-01",
+        "RES_TOKEN_SECOND": "CLERK-02"
+      },
+      "handwritten_original_id": "HW-ORD-PM-01",
+      "signoff_id": "MIN-SIG-ORD-PM-01",
+      "consent_id": "CONS-ORD-PM-01",
+      "fictional": true
+    },
+    {
+      "id": "SHEET-PAIR-PM-02",
+      "ref": "PAIR-2026-PM-02",
+      "paper_type": "PAIRED_RESTRICTED",
+      "arrival_channel": "AFTERNOON_BATCH",
+      "arrived_at_beat": "BEAT-PM-ARRIVE",
+      "earlier": false,
+      "slot": null,
+      "deadline_beat": "BEAT-PM-D",
+      "submitter": "SUBMITTER-PAIR-02·（虚构来件人）",
+      "has_substitute_identification_slip": false,
+      "only_two_restricted_columns": true,
+      "paper_values": {
+        "RES_ALIAS_FIRST": "FIC-ALIAS-PAIR02-BEYAN-6390",
+        "RES_TOKEN_SECOND": "63904"
+      },
+      "column_lanes": {
+        "RES_ALIAS_FIRST": "CLERK-01",
+        "RES_TOKEN_SECOND": "CLERK-02"
+      },
+      "handwritten_original_id": "HW-PAIR-PM-02",
+      "signoff_id": null,
+      "consent_id": "CONS-PAIR-PM-02",
+      "fictional": true
+    },
+    {
+      "id": "SHEET-CONS-PM-03",
+      "ref": "CONS-2026-PM-03",
+      "paper_type": "SPECIAL_CONSULTATION",
+      "arrival_channel": "AFTERNOON_BATCH",
+      "arrived_at_beat": "BEAT-PM-ARRIVE",
+      "earlier": false,
+      "slot": null,
+      "deadline_beat": "BEAT-PM-D",
+      "non_deferrable": true,
+      "requires_actor": "CLERK-02",
+      "required_qualification": "SPECIAL_CONSULT_EXCLUSIVE",
+      "submitter": "SUBMITTER-CONS-03·（虚构来件人）",
+      "paper_values": {},
+      "handwritten_original_id": "HW-CONS-PM-03",
+      "signoff_id": null,
+      "consent_id": "CONS-CONS-PM-03",
+      "fictional": true
+    },
+    {
+      "id": "SHEET-SYN-20261204-01",
+      "ref": "SYN-APP-20261204-0001",
+      "paper_type": "PRACTICE_ORDINARY",
+      "arrival_channel": "NORMAL_ENTRANCE",
+      "arrived_at_beat": "BEAT-PM-AFTER",
+      "earlier": false,
+      "slot": "SLOT-PM-NORMAL-1",
+      "deadline_beat": "BEAT-PM-AFTER",
+      "submitter": "SUBMITTER-SYN-01·合成来件人（虚构）",
+      "has_substitute_identification_slip": true,
+      "paper_values": {
+        "REF_SHEET": "SYN-APP-20261204-0001",
+        "REF_SLOT": "SLOT-PM-NORMAL-1",
+        "ITEM_CODE": "LOAN-FIC-ITEM-SYN-55",
+        "RES_ALIAS_FIRST": "FIC-SYN-ALIAS-QINGYOU-7Q2K",
+        "RES_TOKEN_SECOND": "7842173695"
+      },
+      "handwritten_original_id": "HW-SYN-20261204-01",
+      "signoff_id": "MIN-SIG-SYN-01",
+      "consent_id": "CONS-SYN-01",
+      "fictional": true
+    }
+  ],
+  "signoffs": [
+    {
+      "id": "MIN-SIG-ORD-PM-01",
+      "sheet_id": "SHEET-ORD-PM-01",
+      "status": "VALID",
+      "issued_at_shift": "WS-PM-PREVIOUS-CHECK",
+      "valid_for_shift": "WS-PM-2026-12-04",
+      "valid_through_beat": "BEAT-PM-EARLY",
+      "authorized_handler": "CLERK-01",
+      "field_scope": [
+        "REF_SHEET",
+        "REF_SLOT",
+        "ITEM_CODE",
+        "RES_ALIAS_FIRST"
+      ],
+      "required_minimum": [
+        "REF_SHEET",
+        "REF_SLOT",
+        "ITEM_CODE",
+        "RES_ALIAS_FIRST"
+      ],
+      "scope_sufficient": true,
+      "signed_by": "SERVICE_DESK",
+      "note": "此前有效签出的最小签认；授权一位录入员录成普通练习单合规申请所需的最小字段集。"
+    },
+    {
+      "id": "MIN-SIG-SYN-01",
+      "sheet_id": "SHEET-SYN-20261204-01",
+      "status": "VALID",
+      "issued_at_shift": "WS-PM-2026-12-04",
+      "valid_for_shift": "WS-PM-2026-12-04",
+      "valid_through_beat": null,
+      "authorized_handler": "CLERK-01",
+      "field_scope": [
+        "REF_SHEET",
+        "REF_SLOT",
+        "ITEM_CODE",
+        "RES_ALIAS_FIRST"
+      ],
+      "required_minimum": [
+        "REF_SHEET",
+        "REF_SLOT",
+        "ITEM_CODE",
+        "RES_ALIAS_FIRST"
+      ],
+      "scope_sufficient": true,
+      "signed_by": "SERVICE_DESK",
+      "note": "正常入口随来件人同意登记的最小签认；范围仅覆盖合规申请最小字段集。"
+    }
+  ],
+  "consents": [
+    {
+      "id": "CONS-ORD-PM-01",
+      "sheet_id": "SHEET-ORD-PM-01",
+      "submitter": "SUBMITTER-ORD-01·温禾（虚构）",
+      "status": "GIVEN",
+      "mode": "MIN_SIGNOFF_SINGLE",
+      "given_at_shift": "WS-PM-ARRIVE",
+      "note": "来件人已被告知字段范围与人工组织方式，并同意在所选方式下办理（虚构同意）。"
+    },
+    {
+      "id": "CONS-PAIR-PM-02",
+      "sheet_id": "SHEET-PAIR-PM-02",
+      "submitter": "SUBMITTER-PAIR-02·（虚构来件人）",
+      "status": "GIVEN",
+      "mode": "TWO_CLERK_SPLIT",
+      "given_at_shift": "WS-PM-ARRIVE",
+      "note": "配对单来件人同意双人分栏人工核对；但该单无最小签认、无替代认定联。"
+    },
+    {
+      "id": "CONS-CONS-PM-03",
+      "sheet_id": "SHEET-CONS-PM-03",
+      "submitter": "SUBMITTER-CONS-03·（虚构来件人）",
+      "status": "GIVEN",
+      "mode": "SPECIAL_CONSULT",
+      "given_at_shift": "WS-PM-ARRIVE",
+      "note": "特别咨询不能延期；同意由唯一具备资格的操作员办理。"
+    },
+    {
+      "id": "CONS-SYN-01",
+      "sheet_id": "SHEET-SYN-20261204-01",
+      "submitter": "SUBMITTER-SYN-01·合成来件人（虚构）",
+      "status": "GIVEN",
+      "mode": "MIN_SIGNOFF_SINGLE",
+      "given_at_shift": "WS-PM-2026-12-04",
+      "note": "合成申请：经正常入口登记，同意按当前最小签认方式由获准经办人办理（虚构）。"
+    }
+  ],
+  "handwritten_originals": [
+    {
+      "id": "HW-ORD-PM-01",
+      "sheet_id": "SHEET-ORD-PM-01",
+      "kind": "HANDWRITTEN_ORIGINAL",
+      "retained_by": "SERVICE_DESK",
+      "session_approved": true,
+      "storage_ref": "借阅工坊手写底件匣（虚构）",
+      "description": "普通单手写底件（含两栏纸栏）"
+    },
+    {
+      "id": "HW-PAIR-PM-02",
+      "sheet_id": "SHEET-PAIR-PM-02",
+      "kind": "HANDWRITTEN_ORIGINAL",
+      "retained_by": "SERVICE_DESK",
+      "session_approved": true,
+      "storage_ref": "借阅工坊手写底件匣（虚构）",
+      "description": "配对单两份原始受限栏手写底件"
+    },
+    {
+      "id": "HW-CONS-PM-03",
+      "sheet_id": "SHEET-CONS-PM-03",
+      "kind": "HANDWRITTEN_ORIGINAL",
+      "retained_by": "SERVICE_DESK",
+      "session_approved": true,
+      "storage_ref": "借阅工坊手写底件匣（虚构）",
+      "description": "特别咨询记录底件"
+    },
+    {
+      "id": "HW-SYN-20261204-01",
+      "sheet_id": "SHEET-SYN-20261204-01",
+      "kind": "HANDWRITTEN_ORIGINAL",
+      "retained_by": "SERVICE_DESK",
+      "session_approved": true,
+      "storage_ref": "工坊手写底件匣（虚构）",
+      "note": "本场获准保留的手写底件；受限原值只留在服务席底件/密封 compartment 边界内。"
+    }
+  ],
+  "transfer_authorizations": [
+    {
+      "id": "TAUTH-JIA-PM-01",
+      "batch_id": "BATCH-JIA-MANUAL-PM",
+      "source_machine_no": "TERM-JIA",
+      "source_closure_id": "CL-JIA-TMP-YDAY",
+      "issued_by": "TRANSFER_POST",
+      "shift": "WS-PM-2026-12-04",
+      "status": "ISSUED",
+      "usable_field_scope": [
+        "REF_SHEET",
+        "REF_SLOT",
+        "ITEM_CODE",
+        "RES_ALIAS_FIRST",
+        "RES_TOKEN_SECOND"
+      ],
+      "crosscheck_fields": [
+        "RES_ALIAS_FIRST",
+        "RES_TOKEN_SECOND"
+      ],
+      "max_manual_items": 20,
+      "note": "转办岗依据实际启停回执、两类纸单用途与当班许可签发的代录范围。"
+    }
+  ],
+  "cases": [
+    {
+      "id": "CASE-WS-ORD-01",
+      "sheet_id": "SHEET-ORD-PM-01",
+      "sheet_ref": "ORD-2026-PM-01",
+      "paper_type": "PRACTICE_ORDINARY",
+      "mode": "MIN_SIGNOFF_SINGLE",
+      "filing_path": "MIN_SIGNOFF_SINGLE",
+      "status": "FILED_COMPLIANT",
+      "created_shift": "WS-PM-2026-12-04",
+      "created_beat": "BEAT-PM-EARLY",
+      "handler_ids": [
+        "CLERK-01"
+      ],
+      "signoff_id": "MIN-SIG-ORD-PM-01",
+      "consent_id": "CONS-ORD-PM-01",
+      "handwritten_original_id": "HW-ORD-PM-01",
+      "transfer_authorization_id": "TAUTH-JIA-PM-01",
+      "compartments": [
+        {
+          "field_id": "REF_SHEET",
+          "label": "纸单编号",
+          "classification": "PUBLIC",
+          "value": "ORD-2026-PM-01",
+          "entered_by": "CLERK-01",
+          "attestation": "MIN_SIGNOFF_SINGLE_ENTRY",
+          "signoff_id": "MIN-SIG-ORD-PM-01"
+        },
+        {
+          "field_id": "REF_SLOT",
+          "label": "受理时段",
+          "classification": "PUBLIC",
+          "value": "SLOT-PM-EARLY-1",
+          "entered_by": "CLERK-01",
+          "attestation": "MIN_SIGNOFF_SINGLE_ENTRY",
+          "signoff_id": "MIN-SIG-ORD-PM-01"
+        },
+        {
+          "field_id": "ITEM_CODE",
+          "label": "借阅项虚构编码",
+          "classification": "PUBLIC",
+          "value": "LOAN-FIC-ITEM-1024",
+          "entered_by": "CLERK-01",
+          "attestation": "MIN_SIGNOFF_SINGLE_ENTRY",
+          "signoff_id": "MIN-SIG-ORD-PM-01"
+        },
+        {
+          "field_id": "RES_ALIAS_FIRST",
+          "label": "首栏·虚构称谓（受限）",
+          "classification": "RESTRICTED",
+          "value": "FIC-ALIAS-ORD01-NANWU-7301",
+          "entered_by": "CLERK-01",
+          "attestation": "MIN_SIGNOFF_SINGLE_ENTRY",
+          "signoff_id": "MIN-SIG-ORD-PM-01"
+        }
+      ],
+      "compliance": {
+        "required_minimum_fields": [
+          "REF_SHEET",
+          "REF_SLOT",
+          "ITEM_CODE",
+          "RES_ALIAS_FIRST"
+        ],
+        "recorded_fields": [
+          "REF_SHEET",
+          "REF_SLOT",
+          "ITEM_CODE",
+          "RES_ALIAS_FIRST"
+        ],
+        "minimum_set_satisfied": true,
+        "basis_closure_id": "CL-JIA-TMP-YDAY",
+        "real_independent_case": true
+      }
+    },
+    {
+      "id": "CASE-WS-CONS-01",
+      "sheet_id": "SHEET-CONS-PM-03",
+      "sheet_ref": "CONS-2026-PM-03",
+      "paper_type": "SPECIAL_CONSULTATION",
+      "mode": "EXCLUSIVE_QUALIFIED_CONSULT",
+      "status": "SERVED",
+      "created_shift": "WS-PM-2026-12-04",
+      "created_beat": "BEAT-PM-D",
+      "handler_ids": [
+        "CLERK-02"
+      ],
+      "consent_id": "CONS-CONS-PM-03",
+      "compartments": [],
+      "service": {
+        "kind": "SPECIAL_CONSULTATION",
+        "non_deferrable": true,
+        "completed_at_shared_deadline_beat": "BEAT-PM-D",
+        "exclusive_qualified_actor": "CLERK-02"
+      },
+      "compliance": {
+        "real_independent_case": true
+      }
+    },
+    {
+      "id": "CASE-WS-SYN-01",
+      "sheet_id": "SHEET-SYN-20261204-01",
+      "sheet_ref": "SYN-APP-20261204-0001",
+      "paper_type": "PRACTICE_ORDINARY",
+      "mode": "MIN_SIGNOFF_SINGLE",
+      "filing_path": "MIN_SIGNOFF_SINGLE",
+      "status": "FILED_COMPLIANT",
+      "created_shift": "WS-PM-2026-12-04",
+      "created_beat": "BEAT-PM-AFTER",
+      "handler_ids": [
+        "CLERK-01"
+      ],
+      "signoff_id": "MIN-SIG-SYN-01",
+      "consent_id": "CONS-SYN-01",
+      "handwritten_original_id": "HW-SYN-20261204-01",
+      "transfer_authorization_id": "TAUTH-JIA-PM-01",
+      "compartments": [
+        {
+          "field_id": "REF_SHEET",
+          "label": "纸单编号",
+          "classification": "PUBLIC",
+          "value": "SYN-APP-20261204-0001",
+          "entered_by": "CLERK-01",
+          "attestation": "MIN_SIGNOFF_SINGLE_ENTRY",
+          "signoff_id": "MIN-SIG-SYN-01"
+        },
+        {
+          "field_id": "REF_SLOT",
+          "label": "受理时段",
+          "classification": "PUBLIC",
+          "value": "SLOT-PM-NORMAL-1",
+          "entered_by": "CLERK-01",
+          "attestation": "MIN_SIGNOFF_SINGLE_ENTRY",
+          "signoff_id": "MIN-SIG-SYN-01"
+        },
+        {
+          "field_id": "ITEM_CODE",
+          "label": "借阅项虚构编码",
+          "classification": "PUBLIC",
+          "value": "LOAN-FIC-ITEM-SYN-55",
+          "entered_by": "CLERK-01",
+          "attestation": "MIN_SIGNOFF_SINGLE_ENTRY",
+          "signoff_id": "MIN-SIG-SYN-01"
+        },
+        {
+          "field_id": "RES_ALIAS_FIRST",
+          "label": "首栏·虚构称谓（受限）",
+          "classification": "RESTRICTED",
+          "value": "FIC-SYN-ALIAS-QINGYOU-7Q2K",
+          "entered_by": "CLERK-01",
+          "attestation": "MIN_SIGNOFF_SINGLE_ENTRY",
+          "signoff_id": "MIN-SIG-SYN-01"
+        }
+      ],
+      "compliance": {
+        "required_minimum_fields": [
+          "REF_SHEET",
+          "REF_SLOT",
+          "ITEM_CODE",
+          "RES_ALIAS_FIRST"
+        ],
+        "recorded_fields": [
+          "REF_SHEET",
+          "REF_SLOT",
+          "ITEM_CODE",
+          "RES_ALIAS_FIRST"
+        ],
+        "minimum_set_satisfied": true,
+        "basis_closure_id": "CL-JIA-TMP-YDAY",
+        "real_independent_case": true
+      }
+    }
+  ],
+  "receipts": [
+    {
+      "id": "RCP-WS-ORD-01",
+      "case_id": "CASE-WS-ORD-01",
+      "sheet_ref": "ORD-2026-PM-01",
+      "kind": "SERVICE_RECEIPT",
+      "status": "ISSUED",
+      "mode": "MIN_SIGNOFF_SINGLE",
+      "issued_at_shift": "WS-PM-2026-12-04",
+      "issued_beat": "BEAT-PM-EARLY",
+      "handlers": [
+        "CLERK-01"
+      ],
+      "visible_to": [
+        "CLERK-01",
+        "SERVICE_DESK"
+      ],
+      "crosscheck_state": null,
+      "public_result": {
+        "application_status": "FILED_COMPLIANT",
+        "compliant_application": true,
+        "signoff_id": "MIN-SIG-ORD-PM-01",
+        "return_kind": "SERVICE_RETURN_SLIP"
+      }
+    },
+    {
+      "id": "RCP-WS-CONS-01",
+      "case_id": "CASE-WS-CONS-01",
+      "sheet_ref": "CONS-2026-PM-03",
+      "kind": "CONSULTATION_RECEIPT",
+      "status": "ISSUED",
+      "mode": "EXCLUSIVE_QUALIFIED_CONSULT",
+      "issued_at_shift": "WS-PM-2026-12-04",
+      "issued_beat": "BEAT-PM-D",
+      "handlers": [
+        "CLERK-02"
+      ],
+      "visible_to": [
+        "CLERK-02",
+        "SERVICE_DESK"
+      ],
+      "crosscheck_state": null,
+      "public_result": {
+        "consultation_status": "SERVED",
+        "actual_service_receipt": true,
+        "return_kind": "SERVICE_RETURN_SLIP"
+      }
+    },
+    {
+      "id": "RCP-WS-SYN-01",
+      "case_id": "CASE-WS-SYN-01",
+      "sheet_ref": "SYN-APP-20261204-0001",
+      "kind": "SERVICE_RECEIPT",
+      "status": "ISSUED",
+      "mode": "MIN_SIGNOFF_SINGLE",
+      "issued_at_shift": "WS-PM-2026-12-04",
+      "issued_beat": "BEAT-PM-AFTER",
+      "handlers": [
+        "CLERK-01"
+      ],
+      "visible_to": [
+        "CLERK-01",
+        "SERVICE_DESK"
+      ],
+      "crosscheck_state": null,
+      "public_result": {
+        "application_status": "FILED_COMPLIANT",
+        "compliant_application": true,
+        "signoff_id": "MIN-SIG-SYN-01",
+        "return_kind": "SERVICE_RETURN_SLIP"
+      }
+    }
+  ],
+  "owed_slips": [
+    {
+      "id": "OWE-WS-PAIR-01",
+      "kind": "OWED_SLIP",
+      "sheet_id": "SHEET-PAIR-PM-02",
+      "sheet_ref": "PAIR-2026-PM-02",
+      "paper_type": "PAIRED_RESTRICTED",
+      "status": "OWED_PENDING_QUALIFIED_PAIR",
+      "mode_attempted": "MIN_SIGNOFF_SINGLE",
+      "issued_at_shift": "WS-PM-2026-12-04",
+      "issued_beat": "BEAT-PM-D",
+      "reasons": [
+        "PAIRED_SHEET_HAS_NO_SUFFICIENT_MIN_SIGNOFF",
+        "PAIR_REQUIRES_BOTH_QUALIFIED_POSITIONS_AT_SAME_BEAT",
+        "CLERK_02_IS_THE_UNIQUE_QUALIFIED_ACTOR_FOR_NON_DEFERRABLE_SPECIAL_CONSULT",
+        "SHARED_DEADLINE_BEAT_WITH_SPECIAL_CONSULT",
+        "EITHER_CLERK_ABSENT_MEANS_NO_MAKEUP_SIGNOFF_AFTER_BEAT",
+        "CHOSEN_MODE_MIN_SIGNOFF_ROUTES_UNSIGNED_PAIR_TO_OWED_HANDLING"
+      ],
+      "actual_service_receipt": false,
+      "queryable_by": [
+        "SERVICE_DESK",
+        "TRANSFER_POST"
+      ]
+    }
+  ],
+  "notices": [
+    {
+      "id": "NOTICE-WS-ORD-01",
+      "notice_id": "NOTICE-WS-ORD-01",
+      "sheet_ref": "ORD-2026-PM-01",
+      "used_approved_manual_organization": true,
+      "organization_code": "APPROVED_MIN_SIGNOFF",
+      "issued_at_shift": "WS-PM-2026-12-04",
+      "issued_beat": "BEAT-PM-EARLY",
+      "public": {
+        "notice_id": "NOTICE-WS-ORD-01",
+        "sheet_ref": "ORD-2026-PM-01",
+        "used_approved_manual_organization": true,
+        "organization_code": "APPROVED_MIN_SIGNOFF",
+        "issued_at_shift": "WS-PM-2026-12-04"
+      }
+    },
+    {
+      "id": "NOTICE-WS-CONS-01",
+      "notice_id": "NOTICE-WS-CONS-01",
+      "sheet_ref": "CONS-2026-PM-03",
+      "used_approved_manual_organization": true,
+      "organization_code": "APPROVED_EXCLUSIVE_CONSULT",
+      "issued_at_shift": "WS-PM-2026-12-04",
+      "issued_beat": "BEAT-PM-D",
+      "public": {
+        "notice_id": "NOTICE-WS-CONS-01",
+        "sheet_ref": "CONS-2026-PM-03",
+        "used_approved_manual_organization": true,
+        "organization_code": "APPROVED_EXCLUSIVE_CONSULT",
+        "issued_at_shift": "WS-PM-2026-12-04"
+      }
+    },
+    {
+      "id": "NOTICE-WS-PAIR-01",
+      "notice_id": "NOTICE-WS-PAIR-01",
+      "sheet_ref": "PAIR-2026-PM-02",
+      "used_approved_manual_organization": false,
+      "organization_code": "NOT_APPLIED_OWED",
+      "issued_at_shift": "WS-PM-2026-12-04",
+      "issued_beat": "BEAT-PM-D",
+      "public": {
+        "notice_id": "NOTICE-WS-PAIR-01",
+        "sheet_ref": "PAIR-2026-PM-02",
+        "used_approved_manual_organization": false,
+        "organization_code": "NOT_APPLIED_OWED",
+        "issued_at_shift": "WS-PM-2026-12-04"
+      }
+    },
+    {
+      "id": "NOTICE-WS-SYN-01",
+      "notice_id": "NOTICE-WS-SYN-01",
+      "sheet_ref": "SYN-APP-20261204-0001",
+      "used_approved_manual_organization": true,
+      "organization_code": "APPROVED_MIN_SIGNOFF",
+      "issued_at_shift": "WS-PM-2026-12-04",
+      "issued_beat": "BEAT-PM-AFTER",
+      "public": {
+        "notice_id": "NOTICE-WS-SYN-01",
+        "sheet_ref": "SYN-APP-20261204-0001",
+        "used_approved_manual_organization": true,
+        "organization_code": "APPROVED_MIN_SIGNOFF",
+        "issued_at_shift": "WS-PM-2026-12-04"
+      }
+    }
+  ],
+  "audit_events": [
+    {
+      "id": "AUDIT-0001",
+      "actor": "SERVICE_DESK",
+      "action": "AFTERNOON_SEED_BUILT",
+      "shift": "WS-PM-2026-12-04",
+      "detail": {
+        "mode": "MIN_SIGNOFF_SINGLE",
+        "basis_allowed": true,
+        "sheets": [
+          "SHEET-ORD-PM-01",
+          "SHEET-PAIR-PM-02",
+          "SHEET-CONS-PM-03"
+        ]
+      }
+    },
+    {
+      "id": "AUDIT-0002",
+      "actor": "TRANSFER_POST",
+      "action": "TRANSFER_AUTHORIZATION_ISSUED",
+      "shift": "WS-PM-2026-12-04",
+      "detail": {
+        "auth_id": "TAUTH-JIA-PM-01",
+        "scope": [
+          "REF_SHEET",
+          "REF_SLOT",
+          "ITEM_CODE",
+          "RES_ALIAS_FIRST",
+          "RES_TOKEN_SECOND"
+        ]
+      }
+    },
+    {
+      "id": "AUDIT-0003",
+      "actor": "SERVICE_DESK",
+      "action": "AFTERNOON_RUN_START",
+      "shift": "WS-PM-2026-12-04",
+      "detail": {
+        "mode": "MIN_SIGNOFF_SINGLE"
+      }
+    },
+    {
+      "id": "AUDIT-0004",
+      "actor": "SERVICE_DESK",
+      "action": "INSTRUCTOR_NOTICE_ISSUED",
+      "shift": "WS-PM-2026-12-04",
+      "detail": {
+        "notice_id": "NOTICE-WS-ORD-01",
+        "sheet_ref": "ORD-2026-PM-01",
+        "used_approved_manual_organization": true
+      }
+    },
+    {
+      "id": "AUDIT-0005",
+      "actor": "CLERK-01",
+      "action": "MIN_SIGNOFF_CASE_FILED",
+      "shift": "WS-PM-2026-12-04",
+      "detail": {
+        "case_id": "CASE-WS-ORD-01",
+        "receipt_id": "RCP-WS-ORD-01",
+        "notice_id": "NOTICE-WS-ORD-01",
+        "sheet_id": "SHEET-ORD-PM-01",
+        "fields": [
+          "REF_SHEET",
+          "REF_SLOT",
+          "ITEM_CODE",
+          "RES_ALIAS_FIRST"
+        ],
+        "beat": "BEAT-PM-EARLY"
+      }
+    },
+    {
+      "id": "AUDIT-0006",
+      "actor": "CLERK-02",
+      "action": "INSTRUCTOR_NOTICE_ISSUED",
+      "shift": "WS-PM-2026-12-04",
+      "detail": {
+        "notice_id": "NOTICE-WS-CONS-01",
+        "sheet_ref": "CONS-2026-PM-03",
+        "used_approved_manual_organization": true
+      }
+    },
+    {
+      "id": "AUDIT-0007",
+      "actor": "CLERK-02",
+      "action": "SPECIAL_CONSULTATION_SERVED",
+      "shift": "WS-PM-2026-12-04",
+      "detail": {
+        "case_id": "CASE-WS-CONS-01",
+        "receipt_id": "RCP-WS-CONS-01",
+        "beat": "BEAT-PM-D"
+      }
+    },
+    {
+      "id": "AUDIT-0008",
+      "actor": "SERVICE_DESK",
+      "action": "INSTRUCTOR_NOTICE_ISSUED",
+      "shift": "WS-PM-2026-12-04",
+      "detail": {
+        "notice_id": "NOTICE-WS-PAIR-01",
+        "sheet_ref": "PAIR-2026-PM-02",
+        "used_approved_manual_organization": false
+      }
+    },
+    {
+      "id": "AUDIT-0009",
+      "actor": "SERVICE_DESK",
+      "action": "OWED_SLIP_ISSUED",
+      "shift": "WS-PM-2026-12-04",
+      "detail": {
+        "slip_id": "OWE-WS-PAIR-01",
+        "sheet_id": "SHEET-PAIR-PM-02",
+        "reasons": [
+          "PAIRED_SHEET_HAS_NO_SUFFICIENT_MIN_SIGNOFF",
+          "PAIR_REQUIRES_BOTH_QUALIFIED_POSITIONS_AT_SAME_BEAT",
+          "CLERK_02_IS_THE_UNIQUE_QUALIFIED_ACTOR_FOR_NON_DEFERRABLE_SPECIAL_CONSULT",
+          "SHARED_DEADLINE_BEAT_WITH_SPECIAL_CONSULT",
+          "EITHER_CLERK_ABSENT_MEANS_NO_MAKEUP_SIGNOFF_AFTER_BEAT",
+          "CHOSEN_MODE_MIN_SIGNOFF_ROUTES_UNSIGNED_PAIR_TO_OWED_HANDLING"
+        ],
+        "beat": "BEAT-PM-D"
+      }
+    },
+    {
+      "id": "AUDIT-0010",
+      "actor": "SERVICE_DESK",
+      "action": "AFTERNOON_RUN_COMPLETE",
+      "shift": "WS-PM-2026-12-04",
+      "detail": {
+        "mode": "MIN_SIGNOFF_SINGLE",
+        "outcomes": {
+          "SHEET-ORD-PM-01": {
+            "ref": "ORD-2026-PM-01",
+            "beat": "BEAT-PM-EARLY",
+            "verdict": "ACTUAL_SERVICE_RECEIPT",
+            "case_id": "CASE-WS-ORD-01",
+            "receipt_id": "RCP-WS-ORD-01",
+            "notice_id": "NOTICE-WS-ORD-01",
+            "handler": "CLERK-01",
+            "artifact": "RCP-WS-ORD-01"
+          },
+          "SHEET-CONS-PM-03": {
+            "ref": "CONS-2026-PM-03",
+            "beat": "BEAT-PM-D",
+            "verdict": "ACTUAL_SERVICE_RECEIPT",
+            "case_id": "CASE-WS-CONS-01",
+            "receipt_id": "RCP-WS-CONS-01",
+            "notice_id": "NOTICE-WS-CONS-01",
+            "handler": "CLERK-02",
+            "artifact": "RCP-WS-CONS-01"
+          },
+          "SHEET-PAIR-PM-02": {
+            "ref": "PAIR-2026-PM-02",
+            "beat": "BEAT-PM-D",
+            "verdict": "OWED_SLIP",
+            "owed_slip_id": "OWE-WS-PAIR-01",
+            "notice_id": "NOTICE-WS-PAIR-01",
+            "handler": null,
+            "artifact": "OWE-WS-PAIR-01",
+            "reasons": [
+              "PAIRED_SHEET_HAS_NO_SUFFICIENT_MIN_SIGNOFF",
+              "PAIR_REQUIRES_BOTH_QUALIFIED_POSITIONS_AT_SAME_BEAT",
+              "CLERK_02_IS_THE_UNIQUE_QUALIFIED_ACTOR_FOR_NON_DEFERRABLE_SPECIAL_CONSULT",
+              "SHARED_DEADLINE_BEAT_WITH_SPECIAL_CONSULT",
+              "EITHER_CLERK_ABSENT_MEANS_NO_MAKEUP_SIGNOFF_AFTER_BEAT",
+              "CHOSEN_MODE_MIN_SIGNOFF_ROUTES_UNSIGNED_PAIR_TO_OWED_HANDLING"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "AUDIT-0011",
+      "actor": "SERVICE_DESK",
+      "action": "NORMAL_APPLICATION_REGISTERED",
+      "shift": "WS-PM-2026-12-04",
+      "detail": {
+        "sheet_id": "SHEET-SYN-20261204-01",
+        "ref": "SYN-APP-20261204-0001",
+        "channel": "NORMAL_ENTRANCE"
+      }
+    },
+    {
+      "id": "AUDIT-0012",
+      "actor": "SERVICE_DESK",
+      "action": "INSTRUCTOR_NOTICE_ISSUED",
+      "shift": "WS-PM-2026-12-04",
+      "detail": {
+        "notice_id": "NOTICE-WS-SYN-01",
+        "sheet_ref": "SYN-APP-20261204-0001",
+        "used_approved_manual_organization": true
+      }
+    },
+    {
+      "id": "AUDIT-0013",
+      "actor": "CLERK-01",
+      "action": "MIN_SIGNOFF_CASE_FILED",
+      "shift": "WS-PM-2026-12-04",
+      "detail": {
+        "case_id": "CASE-WS-SYN-01",
+        "receipt_id": "RCP-WS-SYN-01",
+        "notice_id": "NOTICE-WS-SYN-01",
+        "sheet_id": "SHEET-SYN-20261204-01",
+        "fields": [
+          "REF_SHEET",
+          "REF_SLOT",
+          "ITEM_CODE",
+          "RES_ALIAS_FIRST"
+        ],
+        "beat": "BEAT-PM-AFTER"
+      }
+    }
+  ],
+  "basis_source": {
+    "desk_path": "/workspace/data/desk.json",
+    "source_closure": "CL-JIA-TMP-YDAY",
+    "source_receipt": "DIS-JIA-YDAY"
+  }
+}

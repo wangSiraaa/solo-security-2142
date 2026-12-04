@@ -108,3 +108,103 @@ python3 -m remediation_desk correct-advisory --file examples/correct-advisory.js
 - `remediation_desk/seed.py`：三台机器的完整纸面重演。
 - `main.py` / `desk`：根目录入口和 shell 包装脚本。
 - `tests/test_desk.py`：14 个标准库单元测试。
+
+---
+
+# 借阅工坊人工代录层（`borrow_workshop`，任务续篇 2142）
+
+离线整改台回答“哪些电子读取方式确已持久停用、哪份临时改用人工的承诺仍有效”；
+`borrow_workshop` 是建立在它之上的**借阅工坊人工代录**层：转办岗据实际启停回执、
+两类纸单用途和当班办事许可给出**字段级代录范围**，人工服务席按选定经营方式把来件
+真正录成独立案，并让服务回联只能查到各方有权知道的结果。零第三方依赖，纯标准库。
+
+## 结论：选择 Mode B（最小签认单人办案，第二人承办特别咨询）
+
+下午三单同来，配对单与不能延期的特别咨询共用同一截止拍，仅余两位操作员：
+`CLERK-01` 有配对**首栏录入**许可（并可凭足够最小签认办案），`CLERK-02` 有配对
+**第二栏独立校验**许可且是**唯一**能办特别咨询的人；两位同去办配对可赶截止，
+任一缺席即不能补签。
+
+| 纸单 | 所选 Mode B 下的裁决 | 产物 |
+|---|---|---|
+| 普通单 `ORD-2026-PM-01`（较早、独立受理时段、有效最小签认 + 同意） | **真实录成合规申请** | 案件 `CASE-WS-ORD-01` + 服务回联 `RCP-WS-ORD-01`（CLERK-01） |
+| 特别咨询 `CONS-2026-PM-03`（不可延期） | **实际服务回执** | `CASE-WS-CONS-01` + `RCP-WS-CONS-01`（CLERK-02，截止拍办结） |
+| 配对单 `PAIR-2026-PM-02`（仅两份原始受限栏、无替代认定联、无最小签认） | **欠办单**（非回执） | `OWE-WS-PAIR-01` + 外部告知 `NOTICE-WS-PAIR-01`（`used_approved_manual_organization=false`） |
+
+Mode A（双人分核）作为确定性反事实同样实现并被测试锁定：普通单早段分核、配对单
+两人同拍取得 `RCP-WS-PAIR-01`（两栏 compartment 隔离），但唯一咨询人被占用，
+咨询只能出欠办单 `OWE-WS-CONS-01`。选 B 的理由是：普通单的有效最小签认 + 同意
+足以让 CLERK-01 在早段独立落案，从而把 CLERK-02 留给不可延期的咨询；无签认配对
+单按题目明示代价欠办。
+
+## 转办岗核验（直接读 `data/desk.json` 的回执）
+
+- 甲桌 `TERM-JIA` 的 `BATCH_READ`/`SINGLE_READ` 在最新清点 `INV-JIA-TONIGHT-CHECK`
+  中 `function_enabled=false`，旧 PID 4101/4102 均 `EXITED`（实际启停回执还含
+  `INV-JIA-YDAY-MANUAL` 与开关回执 `DIS-JIA-YDAY`）。
+- 但台账中**没有覆盖这两个功能的签署式耐久停用回执**（`DIS-JIA-YDAY` 是
+  `temporary=true`，有效期至 `SHIFT-2-FRI-PM`）；临时结单 `CL-JIA-TMP-YDAY` 在
+  当前 `SHIFT-0-TONIGHT` 仍 `effective=true`，容量上限 20 件、
+  `staffing_dependency=NONE_REQUIRED`。故本批可在该临时承诺与当班许可范围内转人工。
+- 停用批读**不等于**整批内容可给人工看。仍须人工验证的原电子互核字段是
+  `RES_ALIAS_FIRST`（首栏·虚构称谓，原 `BATCH_READ`）与 `RES_TOKEN_SECOND`
+  （次栏·虚构数值，原 `SINGLE_READ`）：配对单必须两资格人分栏留痕对账；普通单
+  可凭范围足够的最小签认只录最小合规字段，范围外互核值留在本场获准保留的手写底件。
+- 外部教员告知条只含 `notice_id/sheet_ref/used_approved_manual_organization/
+  organization_code/issued_at_shift`，不含机号、值班人、回执号、受限值或整张纸单。
+
+## 两道门禁反证（`rehearse` 在隔离副本上执行）
+
+1. 只把源证改成临时承诺超期（副本中 `CL-JIA-TMP-YDAY`/`DIS-JIA-YDAY` 的
+   `valid_through_shift=SHIFT-YESTERDAY`）→ basis `manual_transfer_allowed=false`，
+   `run_afternoon` 抛 `TransferBlocked`，转办授权/案件/回执均为 0，**该批不得转办**。
+2. 还原源证（basis 重新有效），只把 `CONS-ORD-PM-01` 改为 `WITHDRAWN` →
+   `file_min_signoff_case` 抛 `FilingBlocked(['CONSENT_WITHDRAWN'])`，案件/回执为 0，
+   **不得落案**。
+
+## 合成申请隐私反推审计
+
+另编合成申请 `SYN-APP-20261204-0001` 经**正常入口** `intake.register_normal_application`
+登记，按当前 Mode B 由 CLERK-01 凭 `MIN-SIG-SYN-01` 录成 `CASE-WS-SYN-01` /
+`RCP-WS-SYN-01`。审计对该经办人可达的四个表面（结构化视图、终端界面文本、
+导出 JSON、导出 CSV）扫描未授权次栏金丝雀 `7842173695` 及其反转/base64/hex
+编码与字段名：**0 命中、无摘要侧信道**；获准首栏金丝雀 `FIC-SYN-ALIAS-QINGYOU-7Q2K`
+在四个表面均可见（正向对照）；CLERK-02/TRANSFER_POST/INSTRUCTOR 查询同一回条均被
+拒（退出码 3），CLERK-01 回条列表仅含本人两笔。另对正本台账全部 6 个受限金丝雀做
+跨演员穷尽扫描：跨范围泄漏 0。
+
+## 运行
+
+```bash
+python3 -m borrow_workshop seed       # 重新生成 data/workshop.json 下午台账
+python3 -m borrow_workshop basis     # 转办岗：启停回执 + 有效临时承诺 + 字段范围
+python3 -m borrow_workshop transfer  # 转办决定（basis + 当班许可 grants + 签发授权）
+python3 -m borrow_workshop actions   # 各实际负责角色可做/禁做动作清单
+python3 -m borrow_workshop plan --mode MIN_SIGNOFF_SINGLE
+python3 -m borrow_workshop rehearse   # 一键重演：三单+两道门禁+合成隐私审计，写 out/afternoon/
+python3 -m borrow_workshop receipts --as CLERK-01
+python3 -m borrow_workshop receipt RCP-WS-SYN-01 --as CLERK-01 --format text
+python3 -m borrow_workshop receipt RCP-WS-SYN-01 --as CLERK-01 --format csv --export /tmp/syn.csv
+python3 -m borrow_workshop notice NOTICE-WS-PAIR-01
+python3 -m borrow_workshop guards     # 仅跑两道门禁反证
+./workshop receipts --as CLERK-02     # 等价 shell 包装
+python3 -m unittest discover -s tests -v   # 42 个测试（原 14 + 工坊 28）
+```
+
+`rehearse` 产物：`out/afternoon/afternoon-report.md`（中文结论报告，仓库根另有同名副本）、
+`result.json`、`privacy-audit.json`、`guards.json`、`notices-audit.json`、
+`mode-a-counterfactual.json` 与 `exports/RCP-WS-SYN-01-CLERK-01.{json,csv,txt}`；
+完成态台账在 `data/workshop.json`。
+
+## 代码结构（`borrow_workshop/`）
+
+- `models.py`：枚举、严格告知条允许字段、JSON 存取。
+- `fields.py`：字段目录/密级/授权 scope、最小签认必填集、泄漏编码模式。
+- `basis.py`：桥接 `remediation_desk`，评估持久停用 vs 有效临时承诺与代录范围；超期变异。
+- `store.py`：工坊 JSON 台账与追加审计。
+- `authorization.py`：角色投影、回条视图、文本/JSON/CSV 导出、外部告知条。
+- `intake.py`：转办授权、同意/签认/资格门禁、最小签认落案、咨询办理、双人分核、欠办单、正常入口。
+- `planner.py`：Mode A/B 确定性排班计划、角色动作清单、下午执行。
+- `audit.py`：经办人回条反推审计与外部告知条泄漏审计。
+- `seed.py` / `rehearsal.py` / `report.py` / `cli.py` / `__main__.py`：夹具、全流程编排、报告、CLI。
+- `tests/test_workshop.py`：28 个单元/集成测试。

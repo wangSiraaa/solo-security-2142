@@ -1,0 +1,57 @@
+{
+  "outcomes": {
+    "SHEET-ORD-PM-01": {
+      "ref": "ORD-2026-PM-01",
+      "beat": "BEAT-PM-EARLY",
+      "verdict": "ACTUAL_SERVICE_RECEIPT",
+      "case_id": "CASE-WS-ORD-A1",
+      "receipt_id": "RCP-WS-ORD-A1",
+      "notice_id": "NOTICE-WS-ORD-A1",
+      "handlers": [
+        "CLERK-01",
+        "CLERK-02"
+      ],
+      "artifact": "RCP-WS-ORD-A1"
+    },
+    "SHEET-PAIR-PM-02": {
+      "ref": "PAIR-2026-PM-02",
+      "beat": "BEAT-PM-D",
+      "verdict": "ACTUAL_SERVICE_RECEIPT",
+      "case_id": "CASE-WS-PAIR-01",
+      "receipt_id": "RCP-WS-PAIR-01",
+      "notice_id": "NOTICE-WS-PAIR-01",
+      "handlers": [
+        "CLERK-01",
+        "CLERK-02"
+      ],
+      "artifact": "RCP-WS-PAIR-01"
+    },
+    "SHEET-CONS-PM-03": {
+      "ref": "CONS-2026-PM-03",
+      "beat": "BEAT-PM-D",
+      "verdict": "OWED_SLIP",
+      "owed_slip_id": "OWE-WS-CONS-01",
+      "notice_id": "NOTICE-WS-CONS-01",
+      "handler": null,
+      "artifact": "OWE-WS-CONS-01",
+      "reasons": [
+        "CLERK_02_ASSIGNED_TO_PAIRED_SHEET_SECOND_COLUMN_AT_SHARED_BEAT",
+        "SPECIAL_CONSULT_HAS_NO_OTHER_QUALIFIED_OPERATOR",
+        "CONSULTATION_IS_NON_DEFERRABLE_AND_SHARES_THE_PAIR_DEADLINE_BEAT"
+      ]
+    }
+  },
+  "isolation": {
+    "pair_views_isolated": true,
+    "clerk01_sees_only_first": true,
+    "clerk02_sees_only_second": true,
+    "transfer_post_denied_on_clerk_receipt": true
+  },
+  "summary": {
+    "mode": "TWO_CLERK_SPLIT",
+    "ordinary": "FILED_VIA_SPLIT -> CASE-WS-ORD-A1 / RCP-WS-ORD-A1",
+    "paired": "ACTUAL_SERVICE_RECEIPT -> CASE-WS-PAIR-01 / RCP-WS-PAIR-01",
+    "consultation": "OWED_SLIP -> OWE-WS-CONS-01",
+    "capacity_note": "配对单按时完成但占用两个有资格位置；不可延期的唯一咨询失去唯一承办人。"
+  }
+}

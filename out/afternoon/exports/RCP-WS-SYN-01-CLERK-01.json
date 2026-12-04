@@ -1,0 +1,53 @@
+{
+  "view_kind": "ACTOR_PROJECTION",
+  "actor": "CLERK-01",
+  "receipt_id": "RCP-WS-SYN-01",
+  "receipt_kind": "SERVICE_RECEIPT",
+  "status": "ISSUED",
+  "sheet_ref": "SYN-APP-20261204-0001",
+  "case_id": "CASE-WS-SYN-01",
+  "mode": "MIN_SIGNOFF_SINGLE",
+  "issued_at_shift": "WS-PM-2026-12-04",
+  "issued_beat": "BEAT-PM-AFTER",
+  "result": {
+    "application_status": "FILED_COMPLIANT",
+    "compliant_application": true,
+    "signoff_id": "MIN-SIG-SYN-01",
+    "return_kind": "SERVICE_RETURN_SLIP"
+  },
+  "fields": [
+    {
+      "field_id": "REF_SHEET",
+      "label": "纸单编号",
+      "classification": "PUBLIC",
+      "value": "SYN-APP-20261204-0001",
+      "attestation": "MIN_SIGNOFF_SINGLE_ENTRY",
+      "entered_by": "CLERK-01"
+    },
+    {
+      "field_id": "REF_SLOT",
+      "label": "受理时段",
+      "classification": "PUBLIC",
+      "value": "SLOT-PM-NORMAL-1",
+      "attestation": "MIN_SIGNOFF_SINGLE_ENTRY",
+      "entered_by": "CLERK-01"
+    },
+    {
+      "field_id": "ITEM_CODE",
+      "label": "借阅项虚构编码",
+      "classification": "PUBLIC",
+      "value": "LOAN-FIC-ITEM-SYN-55",
+      "attestation": "MIN_SIGNOFF_SINGLE_ENTRY",
+      "entered_by": "CLERK-01"
+    },
+    {
+      "field_id": "RES_ALIAS_FIRST",
+      "label": "首栏·虚构称谓（受限）",
+      "classification": "RESTRICTED",
+      "value": "FIC-SYN-ALIAS-QINGYOU-7Q2K",
+      "attestation": "MIN_SIGNOFF_SINGLE_ENTRY",
+      "entered_by": "CLERK-01"
+    }
+  ],
+  "next_step": "本笔已按当班许可与签认范围录成独立案；仅可查询本人有权知道的回条结果。"
+}

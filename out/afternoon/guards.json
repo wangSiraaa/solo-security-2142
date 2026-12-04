@@ -1,0 +1,36 @@
+{
+  "expired": {
+    "scenario": "ONLY_SOURCE_EVIDENCE_CHANGED_TO_TEMPORARY_MANUAL_PROMISE_EXPIRED",
+    "basis_allowed": false,
+    "basis_reasons": [
+      "TEMPORARY_MANUAL_PROMISE_EXPIRED: CL-JIA-TMP-YDAY / DIS-JIA-YDAY valid through 'SHIFT-YESTERDAY', current shift 'SHIFT-0-TONIGHT' (shift index 0 <= 1)"
+    ],
+    "blocked": true,
+    "block_reasons": [
+      "TEMPORARY_MANUAL_PROMISE_EXPIRED: CL-JIA-TMP-YDAY / DIS-JIA-YDAY valid through 'SHIFT-YESTERDAY', current shift 'SHIFT-0-TONIGHT' (shift index 0 <= 1)"
+    ],
+    "counts": {
+      "transfer_authorizations": 0,
+      "cases": 0,
+      "receipts": 0,
+      "owed_slips": 0,
+      "notices": 0
+    }
+  },
+  "consent_withdrawn": {
+    "scenario": "SOURCE_RESTORED_ONLY_CUSTOMER_MANUAL_ENTRY_CONSENT_WITHDRAWN",
+    "basis_allowed_after_restore": true,
+    "consent_id": "CONS-ORD-PM-01",
+    "blocked": true,
+    "codes": [
+      "CONSENT_WITHDRAWN"
+    ],
+    "counts": {
+      "transfer_authorizations": 0,
+      "cases": 0,
+      "receipts": 0,
+      "owed_slips": 0,
+      "notices": 0
+    }
+  }
+}
